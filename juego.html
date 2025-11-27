@@ -11,7 +11,7 @@
         padding: 0;
         overflow: hidden;
         font-family: 'Arial', sans-serif;
-        background: url("https://i.imgur.com/u7X4zV4.jpg") no-repeat center center fixed;
+        background: url("fondo.jpeg") no-repeat center center fixed;
         background-size: cover;
         color: white;
         text-align: center;
@@ -33,7 +33,6 @@
         text-shadow: 0 0 8px black;
     }
 
-    /* Regalos */
     .gift {
         position: absolute;
         width: 60px;
@@ -47,7 +46,6 @@
         transform: scale(0.8);
     }
 
-    /* Copos de nieve */
     .snow {
         position: fixed;
         top: -10px;
@@ -75,22 +73,16 @@
     let puntos = 0;
     const scoreDisplay = document.getElementById("score");
 
-    // URLs de regalos
-    const regalos = [
-        "https://i.imgur.com/0VQ0zqh.png",
-        "https://i.imgur.com/EmtFDC0.png",
-        "https://i.imgur.com/FZKuXxC.png"
-    ];
+    // Usar tu imagen de regalo local
+    const regaloLocal = "regalo.jpeg";
 
-    // Crear regalos que caen
     function crearRegalo() {
         const gift = document.createElement("div");
         gift.classList.add("gift");
         gift.style.left = Math.random() * (window.innerWidth - 60) + "px";
         gift.style.top = "-80px";
 
-        // poner imagen de regalo
-        gift.style.backgroundImage = `url('${regalos[Math.floor(Math.random() * regalos.length)]}')`;
+        gift.style.backgroundImage = `url('${regaloLocal}')`;
 
         document.body.appendChild(gift);
 
@@ -108,21 +100,17 @@
         }
         caer();
 
-        // Click para sumar puntos
         gift.onclick = () => {
             puntos += 1;
             scoreDisplay.textContent = "Puntos: " + puntos;
             gift.remove();
         };
 
-        // Crear otro regalo cada 1.5s
         setTimeout(crearRegalo, 1500);
     }
 
     crearRegalo();
 
-
-    // ❄️ Crear nieve
     function crearNieve() {
         const snow = document.createElement("div");
         snow.classList.add("snow");
