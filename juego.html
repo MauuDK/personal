@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Navidad ❄️🎄</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: 'Arial', sans-serif;
+        background: url("https://i.imgur.com/u7X4zV4.jpg") no-repeat center center fixed;
+        background-size: cover;
+        color: white;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 20px;
+        font-size: 50px;
+        text-shadow: 0 0 10px red, 0 0 20px green;
+    }
+
+    #score {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        font-size: 28px;
+        font-weight: bold;
+        color: yellow;
+        text-shadow: 0 0 8px black;
+    }
+
+    /* Regalos */
+    .gift {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background-size: cover;
+        cursor: pointer;
+        transition: transform 0.1s;
+    }
+
+    .gift:active {
+        transform: scale(0.8);
+    }
+
+    /* Copos de nieve */
+    .snow {
+        position: fixed;
+        top: -10px;
+        width: 10px;
+        height: 10px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0px) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎄 ¡Feliz Navidad! 🎁</h1>
+<div id="score">Puntos: 0</div>
+
+<script>
+    let puntos = 0;
+    const scoreDisplay = document.getElementById("score");
+
+    // URLs de regalos
+    const regalos = [
+        "https://i.imgur.com/0VQ0zqh.png",
+        "https://i.imgur.com/EmtFDC0.png",
+        "https://i.imgur.com/FZKuXxC.png"
+    ];
+
+    // Crear regalos que caen
+    function crearRegalo() {
+        const gift = document.createElement("div");
+        gift.classList.add("gift");
+        gift.style.left = Math.random() * (window.innerWidth - 60) + "px";
+        gift.style.top = "-80px";
+
+        // poner imagen de regalo
+        gift.style.backgroundImage = `url('${regalos[Math.floor(Math.random() * regalos.length)]}')`;
+
+        document.body.appendChild(gift);
+
+        let velocidad = 2 + Math.random() * 3;
+
+        function caer() {
+            let top = parseFloat(gift.style.top);
+            gift.style.top = top + velocidad + "px";
+
+            if (top < window.innerHeight - 70) {
+                requestAnimationFrame(caer);
+            } else {
+                gift.remove();
+            }
+        }
+        caer();
+
+        // Click para sumar puntos
+        gift.onclick = () => {
+            puntos += 1;
+            scoreDisplay.textContent = "Puntos: " + puntos;
+            gift.remove();
+        };
+
+        // Crear otro regalo cada 1.5s
+        setTimeout(crearRegalo, 1500);
+    }
+
+    crearRegalo();
+
+
+    // ❄️ Crear nieve
+    function crearNieve() {
+        const snow = document.createElement("div");
+        snow.classList.add("snow");
+        snow.style.left = Math.random() * window.innerWidth + "px";
+        snow.style.animationDuration = (3 + Math.random() * 5) + "s";
+        snow.style.opacity = Math.random();
+
+        document.body.appendChild(snow);
+
+        setTimeout(() => snow.remove(), 8000);
+    }
+
+    setInterval(crearNieve, 100);
+</script>
+
+</body>
+</html>
+
